@@ -1,0 +1,362 @@
+[
+  {
+    "id": "p001",
+    "text": "What do you believe mainly because the people around you believe it?",
+    "kind": "question",
+    "theme": "belief"
+  },
+  {
+    "id": "p002",
+    "text": "Name a place you can't go back to. What did it smell like?",
+    "kind": "experiment",
+    "theme": "place"
+  },
+  {
+    "id": "p003",
+    "text": "When did you last feel known by someone without having to explain yourself?",
+    "kind": "question",
+    "theme": "love"
+  },
+  {
+    "id": "p004",
+    "text": "If your calendar were the only evidence, what would someone conclude you care about?",
+    "kind": "question",
+    "theme": "time"
+  },
+  {
+    "id": "p005",
+    "text": "Who taught you something you have never thanked them for, and why haven't you?",
+    "kind": "question",
+    "theme": "family"
+  },
+  {
+    "id": "p006",
+    "text": "What's something true you've never said out loud?",
+    "kind": "question",
+    "theme": "truth"
+  },
+  {
+    "id": "p007",
+    "text": "What is the first sound you can remember, and who was making it?",
+    "kind": "question",
+    "theme": "memory"
+  },
+  {
+    "id": "p008",
+    "text": "Most of what you call your personality is habit. Argue against that.",
+    "kind": "claim",
+    "theme": "self"
+  },
+  {
+    "id": "p009",
+    "text": "What did you lose that nobody else noticed was gone?",
+    "kind": "question",
+    "theme": "loss"
+  },
+  {
+    "id": "p010",
+    "text": "Who do you misjudge most often, and in which direction?",
+    "kind": "question",
+    "theme": "others"
+  },
+  {
+    "id": "p011",
+    "text": "Where in your body do you feel it when something is wrong, before you know what it is?",
+    "kind": "question",
+    "theme": "body"
+  },
+  {
+    "id": "p012",
+    "text": "What would you keep doing if nobody ever paid you or praised you for it?",
+    "kind": "question",
+    "theme": "work"
+  },
+  {
+    "id": "p013",
+    "text": "What part of yourself do you hide from the people who think they know you best?",
+    "kind": "question",
+    "theme": "self"
+  },
+  {
+    "id": "p014",
+    "text": "You don't remember your childhood. You remember the last time you told the story of it. Argue against that.",
+    "kind": "claim",
+    "theme": "memory"
+  },
+  {
+    "id": "p015",
+    "text": "Most apologies are requests. Argue against that.",
+    "kind": "claim",
+    "theme": "others"
+  },
+  {
+    "id": "p016",
+    "text": "Where were you the last time you felt completely at ease, and what was in the room?",
+    "kind": "question",
+    "theme": "place"
+  },
+  {
+    "id": "p017",
+    "text": "Being busy is the most respectable way to hide. Argue against that.",
+    "kind": "claim",
+    "theme": "work"
+  },
+  {
+    "id": "p018",
+    "text": "Most people don't want to be loved for who they are. They want to be loved for who they're trying to be. Argue with that.",
+    "kind": "claim",
+    "theme": "love"
+  },
+  {
+    "id": "p019",
+    "text": "Describe your hands as if they belonged to a character in a song.",
+    "kind": "experiment",
+    "theme": "body"
+  },
+  {
+    "id": "p020",
+    "text": "What did your family never talk about, and how did you learn about it anyway?",
+    "kind": "question",
+    "theme": "family"
+  },
+  {
+    "id": "p021",
+    "text": "Suppose nobody remembered anything you did before today. What would you start doing differently this afternoon?",
+    "kind": "experiment",
+    "theme": "time"
+  },
+  {
+    "id": "p022",
+    "text": "Some endings are a relief you're not allowed to admit. Is there one you haven't admitted?",
+    "kind": "claim",
+    "theme": "loss"
+  },
+  {
+    "id": "p023",
+    "text": "A lie you tell yourself every day stops being a lie and becomes a plan. Argue with that.",
+    "kind": "claim",
+    "theme": "truth"
+  },
+  {
+    "id": "p024",
+    "text": "Pick an opinion you have held unchanged for ten years. Is that conviction or neglect?",
+    "kind": "question",
+    "theme": "belief"
+  },
+  {
+    "id": "p025",
+    "text": "You become your parents exactly where you swore you wouldn't. Is that true of you?",
+    "kind": "claim",
+    "theme": "family"
+  },
+  {
+    "id": "p026",
+    "text": "Write the conversation you would have if you got ten more minutes with someone who's gone.",
+    "kind": "experiment",
+    "theme": "loss"
+  },
+  {
+    "id": "p027",
+    "text": "Argue, out loud and for one full minute, for something you think is wrong. Where did your voice start to sound convincing?",
+    "kind": "experiment",
+    "theme": "belief"
+  },
+  {
+    "id": "p028",
+    "text": "What does your body remember that your mind would rather forget?",
+    "kind": "question",
+    "theme": "body"
+  },
+  {
+    "id": "p029",
+    "text": "Pick one ordinary afternoon from ten years ago and describe it until something you'd forgotten comes back.",
+    "kind": "experiment",
+    "theme": "memory"
+  },
+  {
+    "id": "p030",
+    "text": "What did you want to be before anyone told you what was realistic?",
+    "kind": "question",
+    "theme": "work"
+  },
+  {
+    "id": "p031",
+    "text": "Which street, road or room do you still walk through in your head?",
+    "kind": "question",
+    "theme": "place"
+  },
+  {
+    "id": "p032",
+    "text": "Think of a stranger you saw today. Give them a whole life story in three lines.",
+    "kind": "experiment",
+    "theme": "others"
+  },
+  {
+    "id": "p033",
+    "text": "Suppose you could send one sentence to yourself at fifteen. Why wouldn't they listen?",
+    "kind": "experiment",
+    "theme": "self"
+  },
+  {
+    "id": "p034",
+    "text": "Waiting for the right time is usually a way of choosing never. Argue with that.",
+    "kind": "claim",
+    "theme": "time"
+  },
+  {
+    "id": "p035",
+    "text": "Write down the small thing someone did that told you they cared, before either of you said it.",
+    "kind": "experiment",
+    "theme": "love"
+  },
+  {
+    "id": "p036",
+    "text": "What do you pretend not to know?",
+    "kind": "question",
+    "theme": "truth"
+  },
+  {
+    "id": "p037",
+    "text": "What do you still do the way someone you loved used to do it?",
+    "kind": "question",
+    "theme": "love"
+  },
+  {
+    "id": "p038",
+    "text": "What were you sure you'd have done by now?",
+    "kind": "question",
+    "theme": "time"
+  },
+  {
+    "id": "p039",
+    "text": "Rewrite a recent conversation so that you said exactly what you meant.",
+    "kind": "experiment",
+    "theme": "truth"
+  },
+  {
+    "id": "p040",
+    "text": "When are you most like the person you want to be, and why don't you spend more time there?",
+    "kind": "question",
+    "theme": "self"
+  },
+  {
+    "id": "p041",
+    "text": "Who would you call at three in the morning, and who would call you?",
+    "kind": "question",
+    "theme": "others"
+  },
+  {
+    "id": "p042",
+    "text": "What would it take to change your mind about the thing you're most sure of?",
+    "kind": "question",
+    "theme": "belief"
+  },
+  {
+    "id": "p043",
+    "text": "What object do you keep only because of who it reminds you of?",
+    "kind": "question",
+    "theme": "loss"
+  },
+  {
+    "id": "p044",
+    "text": "Describe your working day as a story told to a child. Who's the hero, and who's the villain?",
+    "kind": "experiment",
+    "theme": "work"
+  },
+  {
+    "id": "p045",
+    "text": "Home isn't a place. It's the people who notice when you're gone. Argue with that.",
+    "kind": "claim",
+    "theme": "place"
+  },
+  {
+    "id": "p046",
+    "text": "Exhaustion is often the body refusing a life the mind agreed to. Argue with that.",
+    "kind": "claim",
+    "theme": "body"
+  },
+  {
+    "id": "p047",
+    "text": "Suppose a grandparent could hear your life described in one sentence. Which sentence would you choose, and what would you leave out?",
+    "kind": "experiment",
+    "theme": "family"
+  },
+  {
+    "id": "p048",
+    "text": "Which memory do you keep returning to even though nothing happens in it?",
+    "kind": "question",
+    "theme": "memory"
+  },
+  {
+    "id": "p049",
+    "text": "Whose approval are you still writing for?",
+    "kind": "question",
+    "theme": "others"
+  },
+  {
+    "id": "p050",
+    "text": "When did you last move without thinking about how you looked?",
+    "kind": "question",
+    "theme": "body"
+  },
+  {
+    "id": "p051",
+    "text": "Describe the view from a window you looked out of every day for years. Leave nothing out.",
+    "kind": "experiment",
+    "theme": "place"
+  },
+  {
+    "id": "p052",
+    "text": "What did you once promise yourself and then quietly let go of?",
+    "kind": "question",
+    "theme": "memory"
+  },
+  {
+    "id": "p053",
+    "text": "Which year of your life would you most like to hear played back, and which would you skip?",
+    "kind": "question",
+    "theme": "time"
+  },
+  {
+    "id": "p054",
+    "text": "What are you still trying to prove, and to whom?",
+    "kind": "question",
+    "theme": "self"
+  },
+  {
+    "id": "p055",
+    "text": "Doubt is a form of loyalty. Argue for or against that.",
+    "kind": "claim",
+    "theme": "belief"
+  },
+  {
+    "id": "p056",
+    "text": "What would you say if you knew nobody would ever repeat it?",
+    "kind": "question",
+    "theme": "truth"
+  },
+  {
+    "id": "p057",
+    "text": "What did someone in your family say so often that you can still hear their voice saying it?",
+    "kind": "question",
+    "theme": "family"
+  },
+  {
+    "id": "p058",
+    "text": "What have you made that you're quietly proud of and never shown anyone?",
+    "kind": "question",
+    "theme": "work"
+  },
+  {
+    "id": "p059",
+    "text": "What ended so slowly that you can't say when it actually ended?",
+    "kind": "question",
+    "theme": "loss"
+  },
+  {
+    "id": "p060",
+    "text": "Who have you loved badly, and what would doing it well have looked like?",
+    "kind": "question",
+    "theme": "love"
+  }
+]
