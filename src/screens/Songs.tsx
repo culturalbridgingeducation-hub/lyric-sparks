@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Sheet } from "../components/Sheet";
+import { Spark } from "../components/Spark";
 import { goBack, navigate, useAutoGrow, useLive } from "../hooks";
 import * as db from "../lib/db";
+import { hueStyle } from "../lib/hue";
 import { shareOrDownload, songExportFiles } from "../lib/exporting";
 import type { Attachment, Song, Thought } from "../types";
 import { TopBar } from "./ThoughtScreen";
@@ -24,17 +26,19 @@ export function Songs() {
       </div>
       {songs && songs.length === 0 && (
         <p className="empty">
-          A song page gathers the thoughts that belong together. Start one, pin thoughts to it, then send it to your laptop
-          to write from.
+          <Spark />A song page gathers the thoughts that belong together. Start one, pin thoughts to it, then send it to
+          your laptop to write from.
         </p>
       )}
-      <ul className="thought-list">
+      <ul className="sleeves">
         {songs?.map((s) => (
           <li key={s.id}>
-            <button className="thought-row" onClick={() => navigate(`song/${s.id}`)}>
-              <span className="song-row-title">{s.title || "Untitled"}</span>
-              <span className="thought-row-meta small muted">
-                {s.thoughtIds.length} thought{s.thoughtIds.length === 1 ? "" : "s"} · updated{" "}
+            <button className="sleeve" style={hueStyle(s.id)} onClick={() => navigate(`song/${s.id}`)}>
+              <span className="sleeve-count">
+                {s.thoughtIds.length} thought{s.thoughtIds.length === 1 ? "" : "s"}
+              </span>
+              <span className="sleeve-title">{s.title || "Untitled"}</span>
+              <span className="sleeve-date">
                 {new Date(s.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short" })}
               </span>
             </button>
@@ -139,21 +143,23 @@ function SongEditor({ song, thoughts, attachments, isNew }: { song: Song; though
         }}
       />
 
-      <label className="visually-hidden" htmlFor="song-title">
-        Song title
-      </label>
-      <input
-        id="song-title"
-        className="song-title-input"
-        placeholder="Working title"
-        value={title}
-        autoFocus={isNew}
-        onChange={(e) => {
-          setTitle(e.target.value);
-          edit({ title: e.target.value });
-        }}
-        autoComplete="off"
-      />
+      <div className="song-banner" style={hueStyle(song.id)}>
+        <label className="eyebrow" htmlFor="song-title">
+          Song title
+        </label>
+        <input
+          id="song-title"
+          className="song-title-input"
+          placeholder="Working title"
+          value={title}
+          autoFocus={isNew}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            edit({ title: e.target.value });
+          }}
+          autoComplete="off"
+        />
+      </div>
 
       <section aria-labelledby="pinned-heading">
         <div className="title-row">

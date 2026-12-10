@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { PinSheet } from "../components/PinSheet";
+import { Spark } from "../components/Spark";
 import { ThoughtEditor } from "../components/ThoughtEditor";
 import { navigate, useLive, useThoughtDraft, useToday } from "../hooks";
 import * as db from "../lib/db";
-import { agoPhrase, daysBetween, formatDayKey, localDateKey } from "../lib/days";
-import { promptForDate } from "../lib/prompts";
+import { agoPhrase, daysBetween, localDateKey } from "../lib/days";
+import { PROMPTS, promptForDate } from "../lib/prompts";
 import { pickResurface } from "../lib/resurface";
 import type { Thought } from "../types";
 
@@ -12,21 +13,40 @@ const BACKUP_NUDGE_DAYS = 14;
 
 export function Today() {
   const today = useToday();
-  const prompt = promptForDate(new Date(`${today}T12:00:00`));
+  const date = new Date(`${today}T12:00:00`);
+  const prompt = promptForDate(date);
+  const promptNumber = String(PROMPTS.indexOf(prompt) + 1).padStart(3, "0");
   const draft = useThoughtDraft(null);
 
   const responses = useLive(
     async () => (await db.listThoughts()).filter((t) => t.promptId === prompt.id),
     [prompt.id],
   );
+  const tally = useLive(async () => {
+    const [thoughts, songs] = await Promise.all([db.listThoughts(), db.listSongs()]);
+    return { thoughts: thoughts.filter((t) => !db.isEmptyThought(t)).length, songs: songs.length };
+  });
 
   return (
     <main className="screen today">
       <header className="today-head">
-        <p className="date">{formatDayKey(today, { year: undefined })}</p>
+        <div>
+          <p className="date">{date.toLocaleDateString(undefined, { day: "numeric", month: "long" })}</p>
+          <h1 className="today-day">{date.toLocaleDateString(undefined, { weekday: "long" })}</h1>
+        </div>
+        {tally && tally.thoughts > 0 && (
+          <p className="tally">
+            <span>
+              <b>{tally.thoughts}</b> {tally.thoughts === 1 ? "thought" : "thoughts"}
+            </span>
+            <span>
+              <b>{tally.songs}</b> {tally.songs === 1 ? "song" : "songs"}
+            </span>
+          </p>
+        )}
       </header>
 
-      <section className="capture-card" aria-label="Capture a thought">
+      <section className="capture-card rise" aria-label="Capture a thought">
         <ThoughtEditor draft={draft} compact label="Capture a thought" />
         {(draft.text || draft.source) && (
           <div className="capture-done">
@@ -37,13 +57,19 @@ export function Today() {
         )}
       </section>
 
-      <section className="prompt-block" aria-labelledby="prompt-heading">
-        <h2 id="prompt-heading" className="eyebrow">
-          Today's provocation
-        </h2>
+      <section className="prompt-card rise" aria-labelledby="prompt-heading">
+        <div className="prompt-meta">
+          <h2 id="prompt-heading" className="eyebrow">
+            <Spark className="pulse" /> Today's provocation
+          </h2>
+          <span className="eyebrow prompt-number">
+            <span aria-hidden="true">Nº {promptNumber} · </span>
+            {prompt.theme}
+          </span>
+        </div>
         <p className="prompt-text">{prompt.text}</p>
         <div className="row">
-          <button className="btn" onClick={() => navigate(`new?prompt=${prompt.id}`)}>
+          <button className="btn btn-spark" onClick={() => navigate(`new?prompt=${prompt.id}`)}>
             Respond
           </button>
           {responses && responses.length > 0 && (
@@ -90,14 +116,16 @@ function Resurfaced({ today }: { today: string }) {
 
   const ago = agoPhrase(localDateKey(new Date(thought.createdAt)), today);
   return (
-    <section className="resurface" aria-labelledby="resurface-heading">
+    <section className="resurface rise" aria-labelledby="resurface-heading">
       <h2 id="resurface-heading" className="eyebrow">
         From {ago}
       </h2>
-      <button className="thought-quote" onClick={() => navigate(`thought/${thought.id}`)}>
-        {thought.text || "(no text)"}
-        {thought.source && <span className="source">{thought.source}</span>}
-      </button>
+      <div className="scrap">
+        <button className="thought-quote" onClick={() => navigate(`thought/${thought.id}`)}>
+          {thought.text || "(no text)"}
+          {thought.source && <span className="source">{thought.source}</span>}
+        </button>
+      </div>
       <div className="row">
         <button className="btn" onClick={() => navigate(`new?reply=${thought.id}`)}>
           Write back

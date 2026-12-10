@@ -1,35 +1,37 @@
-// Draws the app icon (a tapered exclamation mark on dark ink) as PNG and SVG.
+// Draws the app icon (a glowing four-point spark on dark ink) as PNG and SVG.
 // Run: node scripts/make-icons.mjs
 import { writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 
-const BG = [0x1f, 0x1a, 0x14];
-const FG = [0xf6, 0xf1, 0xe8];
-const DOT = [0xd9, 0x6a, 0x4a];
+const BG = [0x1c, 0x15, 0x11];
+const EMBER = [
+  [0xff, 0xc1, 0x63], // amber
+  [0xff, 0x6f, 0x3c], // orange
+  [0xd6, 0x33, 0x6c], // rose
+];
 
-// Shapes in a 0..1 unit square.
-const bar = [
-  [0.43, 0.2],
-  [0.57, 0.2],
-  [0.525, 0.63],
-  [0.475, 0.63],
-]; // tapered stroke
-const dot = { cx: 0.5, cy: 0.77, r: 0.058 };
+// Shapes in a 0..1 unit square: one large spark and a small one beside it.
+const sparks = [
+  { cx: 0.47, cy: 0.54, r: 0.37 },
+  { cx: 0.77, cy: 0.23, r: 0.11 },
+];
 
-function inPoly(x, y, poly) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, yi] = poly[i];
-    const [xj, yj] = poly[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+
+/** Inside a four-point star whose edges are the curve sqrt|x| + sqrt|y| = sqrt(r). */
+function inSpark(x, y, s) {
+  return Math.sqrt(Math.abs(x - s.cx)) + Math.sqrt(Math.abs(y - s.cy)) <= Math.sqrt(s.r);
 }
 
 function colorAt(x, y) {
-  if ((x - dot.cx) ** 2 + (y - dot.cy) ** 2 <= dot.r ** 2) return DOT;
-  if (inPoly(x, y, bar)) return FG;
-  return BG;
+  if (sparks.some((s) => inSpark(x, y, s))) {
+    const t = Math.min(1, Math.max(0, (x + y - 0.4) / 1.1)); // top-left to bottom-right
+    return t < 0.55 ? mix(EMBER[0], EMBER[1], t / 0.55) : mix(EMBER[1], EMBER[2], (t - 0.55) / 0.45);
+  }
+  // A soft glow behind the large spark.
+  const d = Math.hypot(x - sparks[0].cx, y - sparks[0].cy);
+  const glow = Math.max(0, 1 - d / 0.62) ** 2 * 0.4;
+  return mix(BG, EMBER[1], glow);
 }
 
 function crcTable() {
@@ -87,11 +89,23 @@ function png(size) {
   ]);
 }
 
-const hex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+const hex = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+const star = ({ cx, cy, r }) => {
+  const [x, y, R] = [cx * 100, cy * 100, r * 100];
+  return `M${x},${y - R}Q${x},${y} ${x + R},${y}Q${x},${y} ${x},${y + R}Q${x},${y} ${x - R},${y}Q${x},${y} ${x},${y - R}Z`;
+};
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs>
+<linearGradient id="e" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="${hex(EMBER[0])}"/><stop offset=".55" stop-color="${hex(EMBER[1])}"/><stop offset="1" stop-color="${hex(EMBER[2])}"/>
+</linearGradient>
+<radialGradient id="g" cx="${sparks[0].cx}" cy="${sparks[0].cy}" r=".62">
+<stop offset="0" stop-color="${hex(EMBER[1])}" stop-opacity=".4"/><stop offset="1" stop-color="${hex(EMBER[1])}" stop-opacity="0"/>
+</radialGradient>
+</defs>
 <rect width="100" height="100" rx="22" fill="${hex(BG)}"/>
-<polygon points="${bar.map(([x, y]) => `${x * 100},${y * 100}`).join(" ")}" fill="${hex(FG)}"/>
-<circle cx="${dot.cx * 100}" cy="${dot.cy * 100}" r="${dot.r * 100}" fill="${hex(DOT)}"/>
+<rect width="100" height="100" rx="22" fill="url(#g)"/>
+<path d="${sparks.map(star).join("")}" fill="url(#e)"/>
 </svg>
 `;
 

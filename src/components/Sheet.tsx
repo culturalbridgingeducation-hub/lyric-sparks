@@ -1,6 +1,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
-/** A bottom sheet for picking things. Closes on the button, the backdrop or Escape. */
+/**
+ * A bottom sheet for picking things. Closes on the button, the backdrop or Escape.
+ * Drawn at the end of the page, so it always sits above everything, whatever opened it.
+ */
 export function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
@@ -18,7 +22,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     };
   }, []);
 
-  return (
+  return createPortal(
     <div className="sheet-backdrop" onClick={onClose}>
       <div
         className="sheet"
@@ -37,6 +41,7 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
         </div>
         <div className="sheet-body">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
