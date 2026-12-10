@@ -1,4 +1,4 @@
-# Provoke
+# Lyric Sparks
 
 A personal iPhone web app for catching thoughts that provoke, and gathering them into songs. See [PLAN.md](PLAN.md) for the full plan.
 

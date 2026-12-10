@@ -63,7 +63,7 @@ export function songSheetText(song: Song, thoughts: Thought[], attachments: Atta
   const lines: string[] = [];
   lines.push(title.toUpperCase());
   lines.push("=".repeat(Math.min(Math.max(title.length, 8), 60)));
-  lines.push(`Exported ${dateLabel(new Date().toISOString())} from Provoke`);
+  lines.push(`Exported ${dateLabel(new Date().toISOString())} from Lyric Sparks`);
   lines.push("");
 
   lines.push("SCRATCH");
@@ -177,7 +177,7 @@ export async function buildBackup(s: Snapshot, now = new Date()): Promise<File> 
   }
   entries["README.txt"] = strToU8(
     [
-      "Provoke backup",
+      "Lyric Sparks backup",
       `Made ${now.toString()}`,
       "",
       "thoughts.md     every thought, oldest first",
@@ -192,7 +192,7 @@ export async function buildBackup(s: Snapshot, now = new Date()): Promise<File> 
   const zipInput: Record<string, [Uint8Array, { level: 0 | 6 }]> = {};
   for (const [k, v] of Object.entries(entries)) zipInput[k] = [v, { level: k.startsWith("attachments/") ? 0 : 6 }];
   const zipped = zipSync(zipInput);
-  return new File([zipped], `provoke-backup-${stamp(now)}.zip`, { type: "application/zip" });
+  return new File([zipped], `lyric-sparks-backup-${stamp(now)}.zip`, { type: "application/zip" });
 }
 
 export class RestoreError extends Error {}
@@ -203,10 +203,10 @@ export async function readBackup(file: Blob): Promise<Snapshot> {
   try {
     files = unzipSync(new Uint8Array(await file.arrayBuffer()));
   } catch {
-    throw new RestoreError("That file isn't a Provoke backup (it isn't a zip file).");
+    throw new RestoreError("That file isn't a Lyric Sparks backup (it isn't a zip file).");
   }
   const raw = files["data.json"];
-  if (!raw) throw new RestoreError("That zip doesn't contain a Provoke backup (no data.json).");
+  if (!raw) throw new RestoreError("That zip doesn't contain a Lyric Sparks backup (no data.json).");
 
   let data: BackupData;
   try {
@@ -214,9 +214,9 @@ export async function readBackup(file: Blob): Promise<Snapshot> {
   } catch {
     throw new RestoreError("The backup's data.json is damaged and can't be read.");
   }
-  if (data.format !== BACKUP_FORMAT) throw new RestoreError("That file isn't a Provoke backup.");
+  if (data.format !== BACKUP_FORMAT) throw new RestoreError("That file isn't a Lyric Sparks backup.");
   if (data.version > BACKUP_VERSION) {
-    throw new RestoreError("This backup was made by a newer version of Provoke. Update the app and try again.");
+    throw new RestoreError("This backup was made by a newer version of Lyric Sparks. Update the app and try again.");
   }
 
   const attachments: Attachment[] = [];

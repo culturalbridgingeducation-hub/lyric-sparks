@@ -1,4 +1,4 @@
-# Provoke — build plan (v2)
+# Lyric Sparks — build plan (v2)
 
 Working title. Rename freely.
 
@@ -198,7 +198,7 @@ Done when each of the iPhone checks listed under Stack has been tested on the re
 
 Not commitments. Decide after a few weeks of real use.
 
-- Rebuild as a native iPhone app, for capture from the lock screen, the share sheet ("send this to Provoke" from any app) and a home-screen widget.
+- Rebuild as a native iPhone app, for capture from the lock screen, the share sheet ("send this to Lyric Sparks" from any app) and a home-screen widget.
 - Themes or tags, if search alone stops being enough.
 - A folder on the Mac that fills automatically, instead of exporting by hand.
 - Rhyme and syllable tools, if "only my words" starts to feel too bare.

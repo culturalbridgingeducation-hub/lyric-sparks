@@ -153,7 +153,7 @@ function InstallHint() {
   return (
     <aside className="install-hint small">
       <p>
-        <strong>Put Provoke on your home screen:</strong> tap the Share button, then “Add to Home Screen”. It opens
+        <strong>Put Lyric Sparks on your home screen:</strong> tap the Share button, then “Add to Home Screen”. It opens
         like an app and works offline.
       </p>
       <button

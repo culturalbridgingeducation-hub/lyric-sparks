@@ -75,7 +75,7 @@ describe("backup and restore", () => {
     before.thoughts[0].attachmentIds = ["att1"];
 
     const file = await buildBackup(before, new Date(2026, 11, 31, 9, 5));
-    expect(file.name).toBe("provoke-backup-2026-12-31-0905.zip");
+    expect(file.name).toBe("lyric-sparks-backup-2026-12-31-0905.zip");
 
     await db.deleteEverything();
     expect(await db.listThoughts()).toEqual([]);

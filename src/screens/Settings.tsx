@@ -20,7 +20,7 @@ export function Settings() {
   }, []);
 
   async function send(file: File) {
-    const result = await shareOrDownload([file], "Provoke backup");
+    const result = await shareOrDownload([file], "Lyric Sparks backup");
     if (result === "blocked") {
       // Building the zip took long enough that Safari no longer counts this as
       // following a tap. Keep the file and let a second tap share it at once.
@@ -133,7 +133,7 @@ export function Settings() {
         </p>
         {persisted === false && (
           <p className="small muted">
-            Storage isn't marked as permanent yet. Adding Provoke to your home screen helps the phone keep it.
+            Storage isn't marked as permanent yet. Adding Lyric Sparks to your home screen helps the phone keep it.
           </p>
         )}
       </section>
@@ -141,7 +141,7 @@ export function Settings() {
       <section className="settings-block" aria-labelledby="install-heading">
         <h2 id="install-heading">On your home screen</h2>
         <p className="small">
-          In Safari, tap the Share button, then “Add to Home Screen”. Provoke then opens full-screen and works with no
+          In Safari, tap the Share button, then “Add to Home Screen”. Lyric Sparks then opens full-screen and works with no
           connection.
         </p>
       </section>
